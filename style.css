@@ -1,0 +1,577 @@
+/*
+Theme Name: Mi Custom Theme
+Author: Matías Sánchez De Bock
+Description: Tema personalizado con Bootstrap
+Version: 1.1
+*/
+
+/* 0. IMPORTACIÓN DE FUENTES (Google Fonts) */
+/* Traemos Playfair Display, Poppins y Lato en pesos normal y negrita */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&display=swap');
+
+/* 1. DEFINICIÓN DE VARIABLES (TU PALETA) */
+:root {
+    /* --- PALETA DE COLORES --- */
+
+    /* Encabezados, botones, detalles principales */
+    --color-terracota-100: #B6664C;    
+    --color-terracota-80: #c2806b; 
+    --color-terracota-60: #d2ac7b; 
+    --color-terracota-40: #ddb8ac; 
+    --color-terracota-20: #ead4cc;  
+
+    /* Fondo principal de la web, publicaciones */
+    --color-cremaCalido-100: #F3E9DC;    
+    --color-cremaCalido-80: #e8d5bc; 
+    --color-cremaCalido-60: #ddc19b; 
+    --color-cremaCalido-40: #d2ac7b; 
+    --color-cremaCalido-20: #c7985a;  
+
+    /* Botones secundarios, enlaces, detalles decorativos */
+    --color-cielo-100: #90B6D9;    
+    --color-cielo-80: #a8c5e1; 
+    --color-cielo-60: #cadced; 
+    --color-cielo-40: #ecf2f8; 
+    --color-cielo-20: #ffff;
+
+    /* Textos principales */
+    --color-verdeLima-100: #5E6E60;    
+    --color-verdeLima-80: #4b584d; 
+    --color-verdeLima-60: #758a78; 
+    --color-verdeLima-40: #a7b4a9; 
+    --color-verdeLima-20: #c0c9c1;  
+
+    /* Fondo de secciones o tarjetas */
+    --color-marfil-100: #F9F6F2;    
+    --color-marfil-80: #eadfd1; 
+    --color-marfil-60: #dbc9b1; 
+    --color-marfil-40: #cdb392; 
+    --color-marfil-20: #be9d72;  
+
+    /* --- TIPOGRAFÍAS --- */
+    --fuente-titulos: 'Playfair Display', serif;   /* Estilo: Serif elegante */
+    --fuente-subtitulos: 'Poppins', sans-serif;    /* Estilo: sans-serif geométrico */
+    --fuente-parrafos: 'Lato', sans-serif;         /* Estilo: sans-serif legible */
+    
+    /* Tamaños de fuente */
+    --tamano-titulo-hero: 3rem;   /* Aumenté un poco para mayor impacto con la nueva fuente */
+}
+
+/* 2. REGLAS GENERALES */
+body, html {
+    height: 100%;
+    font-family: var(--fuente-parrafos); /* Fuente por defecto para todo el sitio */
+    color: var(--color-verdeLima-80);    /* Color de texto general suave */
+}
+
+/* Hacemos que la imagen de fondo siempre cubra el área (Clase utilitaria) */
+.bg-cover {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* APLICAR A TODAS LAS SECCIONES */
+section {
+    /* box-shadow: [inset] [eje-x] [eje-y] [difuminado] [extensión] [color] */
+    
+    /* Traducción: Sombra hacia adentro, desde abajo, color verde con transparencia */
+    box-shadow: inset 0px -20px 25px -10px rgba(94, 110, 96, 0.5);
+    
+    /* Opcional: Una línea sólida muy finita de 1px para marcar el corte real */
+    border-bottom: 1px solid rgba(94, 110, 96, 0.5);
+    padding-bottom: 1.5rem;
+}
+
+/* 3. APLICACIÓN DE COLORES Y ESTILOS ESPECÍFICOS */
+
+/* Menú de navegación */
+.navbar-nav .nav-link {
+    color: var(--color-cremaCalido-100); 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.75);  /* Usamos el color principal de tu paleta */
+    font-family: var(--fuente-subtitulos);        /* Poppins para el menú */
+    font-weight: 600; 
+    letter-spacing: 0.5px;
+}
+
+/* Efecto Hover (cuando pasas el mouse por el menú) */
+.navbar-nav .nav-link:hover {
+    color: var(--color-verdeLima-80) !important;
+    text-shadow: none; /* Un tono más suave al pasar el mouse */
+    opacity: 1;
+}
+
+/* --- CORRECCIÓN HEADER INTERNO --- */
+
+/* 1. Específicamente para la barra de navegación clara (interna) */
+.navbar-light .nav-link {
+    text-shadow: none !important; /* Quita la sombra */
+    color: var(--color-verdeLima-100) !important; /* Fuerza el color verde */
+}
+
+/* 2. Efecto Hover en internas */
+.navbar-light .nav-link:hover {
+    color: var(--color-terracota-100) !important; /* Cambia a terracota al pasar el mouse */
+}
+
+/* Título del Sitio en el Header */
+.titulo-hero {
+    font-family: var(--fuente-titulos); /* Playfair Display */
+    font-size: var(--tamano-titulo-hero);
+    color: var(--color-verdeLima-80);  /* Color Terracota */
+    line-height: 1.1;
+    /* text-transform: uppercase; <--- Lo quité porque Playfair se ve mejor en Capitalize o normal, descomenta si prefieres mayúsculas */
+}
+
+/* Clases de utilidad para tus colores (para usarlas en el HTML si quieres) */
+.texto-terracota { color: var(--color-terracota-100); }
+/* .texto-verde { color: var(--color-verdeLima-100); } */
+.texto-verde { 
+    color: var(--color-cremaCalido-100); 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.75); 
+}
+.bg-crema { background-color: var(--color-cremaCalido-100); }
+
+/* Corrección barra de admin WordPress */
+.admin-bar .fixed-top { top: 32px; }
+@media (max-width: 782px) { .admin-bar .fixed-top { top: 46px; } }
+
+/* Estilos para Iconos de Redes Sociales */
+.social-icon {
+    font-size: 1.5rem; /* Tamaño del icono (ajusta si quieres más grande/chico) */
+    color: var(--color-cremaCalido-100); 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.75);
+    transition: all 0.3s ease;
+    text-decoration: none; /* Quita el subrayado */
+    display: inline-block;
+}
+
+.social-icon:hover {    
+    transform: translateY(-5px) scale(1.2); /* Pequeño efecto de elevación al pasar el mouse */
+}
+
+/* AJUSTE TAMAÑO DEL LOGO */
+.custom-logo {
+    max-width: 150px; /* Cambia este número para agrandar o achicar */
+    height: auto;     /* Mantiene la proporción */
+}
+
+/* --- SECCIÓN NOSOTROS --- */
+
+/* Clase para justificar texto (Bootstrap 5 la quitó) */
+.text-justify {
+    text-align: justify;
+}
+
+/* El marco detrás de la foto (Terracota 80) */
+.marco-foto {
+    background-color: var(--color-terracota-80); /* Asegurate de tener esta variable o usa el Hex */
+    padding: 15px;       /* Espacio entre el borde del marco y la foto */
+    border-radius: 15px; /* Bordes redondeados del marco */
+    display: inline-block; /* Para que se ajuste al tamaño de la foto */
+}
+
+/* La foto en sí (Borde Crema 60) */
+.foto-cura {
+    border: 2px solid var(--color-marfil-100);
+    border-radius: 10px; /* Un poco menos redondeado que el marco */
+    width: 100%;
+    max-width: 350px;    /* Tamaño máximo para que no se deforme */
+    height: auto;
+    object-fit: cover;
+}
+
+/* El texto pequeño de abajo (Pastilla) */
+.pastilla-texto {
+    border: 1px solid var(--color-marfil-100);
+    color: var(--color-marfil-100);
+    border-radius: 50rem; /* Pill shape (pastilla) */
+    padding: 10px 30px;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+/* Color general del texto en esta sección */
+.texto-crema-60 {
+    color: var(--color-marfil-100);
+}
+
+/* --- SECCIÓN HORARIOS --- */
+
+/* Clase utilitaria para forzar color Verde Lima */
+.texto-verde-100 {
+    color: var(--color-verdeLima-100) !important;
+}
+
+/* Estilo de la tarjeta contenedora */
+.tarjeta-horario {
+    background-color: var(--color-marfil-100); /* Fondo Marfil */
+    border-radius: 20px; /* Bordes redondeados */
+    padding: 1rem;  
+    height: 100%;        /* Misma altura para todas */
+    text-align: center;  /* Centrado general de la tarjeta */
+    border: 1px solid --color-verdeLima-100; /* Borde sutil opcional */
+}
+
+/* Título dentro de la tarjeta (MISA, SECRETARIA...) */
+.titulo-tarjeta {
+    font-family: var(--fuente-titulos);
+    text-transform: uppercase;
+    text-decoration: underline;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-verdeLima-100);
+}
+
+/* Contenido del editor (Forzamos centrado y quitamos negritas) */
+.contenido-wysiwyg {
+    font-family: var(--fuente-parrafos);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-verdeLima-100);
+    text-align: center !important; /* <--- FUERZA EL CENTRADO */
+}
+
+/* Aseguramos que los párrafos internos también obedezcan al centrado */
+.contenido-wysiwyg p {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Listas centradas (si el usuario usa viñetas) */
+.contenido-wysiwyg ul, 
+.contenido-wysiwyg ol {
+    text-align: center !important;
+    list-style-position: inside; /* Mueve los puntos al centro junto con el texto */
+    padding-left: 0;
+}
+
+/* Normalizamos el peso (quita negritas fuertes) */
+.contenido-wysiwyg strong,
+.contenido-wysiwyg b {
+    font-weight: 400; 
+}
+
+/* Línea separadora automática entre bloques */
+.separador-horario {
+    border: 0;
+    border-top: 1px solid var(--color-verdeLima-100);
+    opacity: 1;
+    margin: 1.5rem auto;
+    width: 100%;
+    max-width: 150px; /* Ancho controlado de la línea */
+}
+
+/* Ajuste para que el último párrafo no empuje de más */
+.bloque-horario p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- SECCIÓN SERVICIOS --- */
+
+/* Estilo específico para las tarjetas de servicios */
+.tarjeta-servicio {
+    background-color: var(--color-terracota-80); /* Fondo de la tarjeta */
+    color: var(--color-marfil-100);              /* Texto color Marfil */
+    border: 1px solid var(--color-marfil-100);   /* Borde fino color Marfil */
+    border-radius: 20px;
+    padding: 1rem;
+    height: 100%;
+    text-align: center; /* Títulos centrados */
+    transition: transform 0.3s ease; /* Pequeña animación opcional */
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px); /* Efecto flotante al pasar mouse */
+}
+
+/* Títulos dentro de la tarjeta (BAUTISMO, ETC) */
+.tarjeta-servicio .titulo-tarjeta {
+    color: var(--color-marfil-100);
+    border-bottom: none; /* Aseguramos que no herede líneas de otros lados */
+    margin-bottom: 1.5rem;
+}
+
+/* Contenido (Listas y texto) */
+.contenido-servicio {
+    font-family: var(--fuente-parrafos);
+    font-size: 1rem;
+    line-height: 1;
+    text-align: left; /* Las listas se leen mejor alineadas a la izquierda */
+    padding: 0 1rem;  /* Un poco de aire a los costados */
+}
+
+/* Forzar que las viñetas (bullets) sean color Marfil */
+.contenido-servicio ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: var(--color-marfil-100);
+}
+
+.contenido-servicio li {
+    margin-bottom: 0.5rem;
+    color: var(--color-marfil-100);
+}
+
+/* Si el usuario escribe "REQUISITOS" en mayúsculas, que destaque un poco */
+.contenido-servicio p:first-child strong,
+.contenido-servicio p:first-child {
+    display: block;
+    text-align: center; /* "REQUISITOS" centrado */
+    margin-bottom: 1rem;
+    font-family: var(--fuente-subtitulos);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- SECCIÓN EVENTOS (HOME) --- */
+
+/* Contenedor de la tarjeta (transparente) */
+.tarjeta-evento {
+    border: none;
+    background: transparent;
+    transition: transform 0.3s ease;
+}
+.tarjeta-evento:hover {
+    transform: translateY(-5px); /* Pequeño salto al pasar el mouse */
+}
+
+/* Contenedor de la imagen (para recortar y bordes) */
+.img-evento-contenedor {
+    position: relative;
+    width: 100%;
+    height: 250px; /* Altura fija para uniformidad */
+    border-radius: 25px; /* Bordes muy redondeados como la imagen */
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* La imagen en sí */
+.img-evento {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para llenar el cuadro sin deformar */
+    transition: transform 0.5s ease;
+}
+.tarjeta-evento:hover .img-evento {
+    transform: scale(1.05); /* Zoom suave en la foto */
+}
+
+/* Texto de fecha sobre la foto (Opcional, queda muy bien) */
+.badge-fecha {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--color-terracota-100);
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Títulos y textos */
+.titulo-evento-home {
+    font-family: var(--fuente-titulos);
+    color: var(--color-verdeLima-100);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left; /* Alineado a la izquierda */
+    margin-top: 1rem;
+}
+
+.resumen-evento-home {
+    font-family: var(--fuente-parrafos);
+    color: var(--color-verdeLima-80);
+    font-size: 0.95rem;
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA NOTICIAS (HOME) --- */
+
+/* Título de la noticia en color claro (Marfil) */
+.titulo-noticia-home {
+    font-family: var(--fuente-titulos);
+    color: var(--color-marfil-100);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+/* Resumen de la noticia en color claro con un poco de transparencia */
+.resumen-noticia-home {
+    font-family: var(--fuente-parrafos);
+    color: var(--color-marfil-100);
+    font-size: 0.95rem;
+    text-align: left;
+    line-height: 1.5;
+    opacity: 0.9; 
+}
+
+/* Badge de fecha: Fondo claro, letras oscuras (Inverso al de eventos) */
+.badge-fecha-noticia {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--color-marfil-100);
+    color: var(--color-terracota-100);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Botón "Ver todas": Borde claro y texto claro */
+.btn-outline-noticias {
+    border: 2px solid var(--color-marfil-100);
+    color: var(--color-marfil-100);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-outline-noticias:hover {
+    background-color: var(--color-marfil-100);
+    color: var(--color-terracota-100);
+}
+
+/* --- SECCIÓN CONTACTO --- */
+.seccion-contacto {
+    background-color: var(--color-marfil-100); /* Fondo claro */
+    color: var(--color-verdeLima-100);
+}
+
+/* Título Gigante */
+.titulo-contacto {
+    font-family: var(--fuente-titulos);
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--color-verdeLima-100);
+}
+
+/* Estilo de los Inputs (Cajitas blancas redondeadas) */
+.form-control-custom {
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    color: var(--color-verdeLima-100);
+}
+.form-control-custom:focus {
+    box-shadow: 0 0 0 3px rgba(94, 110, 96, 0.2); /* Sombra verde suave al escribir */
+    border-color: var(--color-verdeLima-100);
+}
+
+/* Etiquetas del formulario */
+.label-contacto {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* Iconos de contacto (Derecha) */
+.icono-contacto {
+    font-size: 1.5rem;
+    color: var(--color-terracota-100); /* Iconos en terracota para resaltar */
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* --- FOOTER (Barra fina) --- */
+.footer-bar {
+    background-color: #e8e6d9; /* Un tono un poco más oscuro que el crema */
+    color: var(--color-verdeLima-80);
+    font-size: 0.85rem;
+    padding: 15px 0;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- SIDEBAR MENU OCULTO --- */
+
+/* Contenedor Principal (Escondido a la izquierda) */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: -300px; /* Ancho del menú escondido */
+    width: 300px;
+    height: 100vh; /* Toda la altura */
+    background-color: var(--color-verdeLima-40); /* Tu verde corporativo */
+    z-index: 9999; /* Por encima de TODO */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animación suave */
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+
+/* El Gatillo (La pestaña con la flecha) */
+.sidebar-trigger {
+    position: absolute;
+    top: 50%;           /* Centrado verticalmente */
+    right: -20px;       /* Sobresale 40px hacia la derecha */
+    width: 20px;
+    height: 80px;
+    background-color: var(--color-verdeLima-40); /* Mismo color del menú */
+    border-radius: 0 10px 10px 0; /* Bordes redondeados solo a la derecha */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 5px 2px 10px rgba(0,0,0,0.1);
+    transform: translateY(-50%); /* Ajuste fino de centrado */
+}
+
+/* ANIMACIÓN: Al pasar el mouse por el contenedor (o el gatillo) */
+.sidebar-container:hover {
+    left: 0; /* Se despliega */
+}
+
+/* Rotar la flechita cuando se abre */
+.sidebar-container:hover .sidebar-trigger i {
+    transform: rotate(180deg); /* La flecha apunta a la izquierda */
+    transition: transform 0.3s;
+}
+
+/* Estilos de los enlaces del menú lateral */
+.sidebar-link {
+    padding: 5px 0;
+    transition: padding-left 0.2s, opacity 0.2s;
+    opacity: 0.8;
+}
+.sidebar-link:hover {
+    padding-left: 10px; /* Efecto de desplazamiento */
+    opacity: 1;
+    color: var(--color-marfil-100) !important;
+}
+
+/* --- SCROLL INTERNO DEL SIDEBAR --- */
+.sidebar-content {
+    /* Esto es lo clave: si el contenido excede la altura, permite scrollear */
+    overflow-y: auto; 
+    overflow-x: hidden;
+    height: 100%; /* Asegura que ocupe el alto del padre */
+    
+    /* ESTÉTICA: Barra de scroll fina y discreta */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+/* Estilización de la barra para Chrome/Safari/Edge */
+.sidebar-content::-webkit-scrollbar {
+    width: 6px; /* Muy finita */
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.4); /* Color semitransparente */
+    border-radius: 10px; /* Redondeada */
+}
